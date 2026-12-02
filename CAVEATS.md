@@ -29,6 +29,14 @@ Found by comparing the November 9 and December 7 versions of Exhibit C, and from
 - **Streets are not zoned on this map.** Pointing at a street shows the nearest zone within about 60 feet.
 - **Planned districts.** PUD and PCD areas have their own adopted standards, which this map does not include.
 
+## Address and parcel number search
+
+- **What it covers.** About 20,600 parcels inside the city, from the City's public parcel layer, downloaded December 1, 2026. About 97% have a street address; the rest can be found by parcel number or by clicking the map. Unit numbers are dropped, so every unit at an address leads to the same parcel.
+- **What it shows.** The zone that covers most of the parcel, the General Plan land use, any PUD or PCD name and any overlay that covers at least 15% of the parcel.
+- **Flagged parcels.** About 1,500 parcels are flagged "zone inferred" because they are hidden under a street-name label on the City's map or are too small to read. About 950 are flagged "more than one zone". These counts are higher than the ones above because the search uses the assessor's parcels, which are more finely divided, and a stricter test.
+- **What it leaves out.** Only the address, parcel number and parcel outline are taken from the City's data. Owner names, assessed values and sale prices are not included.
+- **Not a determination.** A search result is this map's reading of the City's map for that parcel. It is not a zoning verification.
+
 ## Zone descriptions and standards
 
 - **Checked against the second-reading text.** Descriptions and numbers come from Exhibit B (Amendments in Clean). They were first transcribed from the November 9, 2026 version and then compared with the December 7, 2026 version. The zone table, the zone purposes, the standards tables for density, height, floor area and lot size, the overlay chapter, the flood chapter and SmartCode Section 2 are word-for-word the same in both, apart from the setback note below.

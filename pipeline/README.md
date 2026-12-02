@@ -11,6 +11,7 @@ These are the working scripts that prepared `src/assets/` from the City's files 
 | `04_fill_hidden_and_compare_readings.py` | Filled parcels hidden under street-name labels from the first-reading map or their neighbors, and listed parcels whose zone differs between the November 9 and December 7 maps. |
 | `05_trace_overlays.py` | Traced overlay areas from Sheet 3 by symbol color and found the historic landmark stars. |
 | `06_build_assets.py` | Wrote the lookup grids (zones, overlays, General Plan land use, PUD/PCD ids) and the cleaned base image from Sheet 2.A. |
+| `07_build_search_index.py` | Built `public/parcels.json` from the City's parcel and address layers: each parcel's majority zone, land use, overlays, outline and a flag where the reading is weak. |
 | `streets.txt` | Key vertices of major streets from the City's street layer, used for the street labels in the simple-groups view. |
 
 Inputs not stored in this repository: the City PDFs (Exhibit C of December 7, 2026; Exhibits B and C of November 9, 2026; Exhibit E) and the GIS download (`petaluma_gis.json`, about 3.8 MB, from `maps.cityofpetaluma.net` on November 10, 2026).

@@ -24,7 +24,20 @@ header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 2
 h1{font-size:18px;font-weight:700;margin:0;letter-spacing:-.01em;text-wrap:balance}
 .sub{color:var(--muted);font-size:12.5px}
 .sub a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
-.aboutbtn{margin-left:auto;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600;font-size:13px;color:var(--accent)}
+header>div:first-child{flex:1 1 320px;min-width:0}
+.search{position:relative;flex:0 1 300px}
+.search input{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 11px;font:inherit;font-size:13.5px;background:var(--panel);color:var(--ink)}
+.search input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+#sug{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);margin:0;padding:4px;list-style:none;background:var(--panel);border:1px solid var(--ink);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.2);max-height:320px;overflow:auto}
+#sug li{padding:6px 8px;border-radius:6px;cursor:pointer;font-size:13.5px;display:flex;justify-content:space-between;gap:10px}
+#sug li.on,#sug li:hover{background:var(--accent-soft)}
+#sug li .ap{color:var(--muted);font-family:var(--mono);font-size:11.5px;white-space:nowrap}
+#sug li.none{cursor:default;color:var(--muted);background:none}
+.parhead{margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.parhead .ad{font-weight:700;font-size:15px}
+.parhead .apn{color:var(--muted);font-size:12.5px}
+.parline path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.aboutbtn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600;font-size:13px;color:var(--accent)}
 .aboutbtn:hover{border-color:var(--accent)}
 dialog{border:1px solid var(--line);border-radius:12px;padding:0;max-width:min(680px,calc(100vw - 32px));color:var(--ink);background:var(--panel);box-shadow:0 12px 40px rgba(0,0,0,.25)}
 dialog::backdrop{background:rgba(24,34,45,.45)}
@@ -108,7 +121,7 @@ dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums}
   header{order:1}
   aside{order:3;border-right:0;border-top:1px solid var(--line);overflow:visible}
   .seg{margin-left:0}
-  .aboutbtn{margin-left:0}
+  .search{order:5;flex-basis:100%}
 }
 @media (prefers-reduced-motion:no-preference){.row,.clear,.seg button{transition:background .12s,color .12s,border-color .12s}}
 </style>
@@ -119,6 +132,10 @@ dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums}
     <div>
       <h1>Petaluma Proposed Zoning Map</h1>
       <div class="sub">Proposed Petaluma citywide zoning map (<a href="https://cityofpetaluma.primegov.com/Portal/Meeting?meetingTemplateId=20579" target="_blank" rel="noopener">Council Meeting 12/7/2026</a>, Item 15, Exhibit C), made clickable. Unofficial reading aid.</div>
+    </div>
+    <div class="search" id="searchBox" hidden>
+      <input id="q" type="search" placeholder="Find an address or parcel number" autocomplete="off" spellcheck="false" aria-label="Find an address or parcel number" aria-controls="sug" aria-expanded="false" role="combobox">
+      <ul id="sug" role="listbox" hidden></ul>
     </div>
     <button class="aboutbtn" id="aboutBtn">About &amp; caveats</button>
     <div class="seg" role="group" aria-label="Map colors">
@@ -174,12 +191,14 @@ dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums}
 <li><b>Zones</b> are read from the colors of the City's map image and assigned parcel by parcel, using parcel shapes from the City's public GIS. The City had not published the proposed zoning as GIS data.</li>
 <li><b>Zone descriptions and standards</b> are short paraphrases of the second-reading ordinance text (Exhibit B, Amendments in Clean, December 7, 2026). Every figure shown was checked against that text. Footnotes and exceptions in the tables are left out.</li>
 <li><b>General Plan land use, street names and PUD/PCD names</b> come from the City's public GIS layers, downloaded November 10, 2026.</li>
+<li><b>Address and parcel number search</b> uses the City's public parcel and address layers, downloaded December 1, 2026. It covers about 20,600 parcels in the city, of which about 97% have a street address. Only the address, parcel number and parcel outline are used.</li>
 </ul>
 <h3>Known limits</h3>
 <ul>
 <li>About 1,100 parcels sit under street-name labels printed on the City's map, so their color cannot be seen. Their zone is taken from the first-reading map or from neighboring parcels.</li>
 <li>About 850 parcels show more than one zone color. Inside those, and along streets and waterways, the zone is read pixel by pixel and can be off by a few map pixels (one pixel is about 14 feet).</li>
 <li>Where a zone implements a single General Plan designation, the zone read from the map matches the parcel's designation in the City's GIS for about 98.5% of parcels. The rest may be real differences between the two City datasets or reading errors.</li>
+<li>A searched parcel shows the zone that covers most of it. About 1,500 parcels are flagged as inferred, because they are hidden under a label or too small to read, and about 950 as showing more than one zone. The search says so on each one.</li>
 <li>Pointing at a street shows the nearest zone within about 60 feet. Streets themselves are not zoned on this map.</li>
 <li>Overlay areas (flood plain, historic districts, senior mobile home parks, fairgrounds, T6-Open) are traced from the City's overlay sheet and are approximate. Four senior mobile home park areas were traced; the ordinance refers to five. Seventeen historic landmark stars were found; a few more may be hidden under labels.</li>
 <li>PUD and PCD names come from the City's current zoning layer (2008 ordinance). They cover about 95% of the proposed PUD and PCD land and may be out of date where districts have changed.</li>
@@ -263,7 +282,9 @@ function renderCard(){
     $('clr').onclick=()=>pin(null);return;
   }
   const z=ZONES[pinned.ids[0]-1],g=G[z.g];
-  let h='<p class="eyebrow">'+(pinned.pt?'Zone at the pinned spot':'Selected zone')+'</p>';
+  const hasPar=pinned.par!=null&&PAR;
+  let h=hasPar?'<div class="parhead"><div class="ad">'+esc(PADDR[pinned.par]||'No street address on file')+'</div><div class="apn">Parcel no. '+esc(PAR.apn[pinned.par])+'</div></div>':'';
+  h+='<p class="eyebrow">'+(hasPar?'Proposed zone for this parcel':pinned.pt?'Zone at the pinned spot':'Selected zone')+'</p>';
   h+='<div class="zhead"><span class="chip" style="background:'+zcol(z)+'"></span><div><div class="zcode">'+esc(z.c)+'</div><p class="zname">'+esc(z.n)+'</p></div></div>';
   h+='<span class="tag">'+esc(g.n)+'</span>'+(z.by.startsWith('Smart')?'<span class="tag">Central Petaluma Specific Plan</span>':'');
   h+='<p>'+esc(z.s)+'</p><dl>';
@@ -275,6 +296,8 @@ function renderCard(){
   if(z.was)h+='<dt>Formerly</dt><dd>'+esc(z.was)+'</dd>';
   h+='<dt>Rules live in</dt><dd>'+esc(z.by)+'</dd>';
   h+='<dt>Share of map</dt><dd>about '+(z.pct<0.1?'under 0.1':z.pct.toFixed(1))+'% of zoned land</dd></dl>';
+  if(hasPar&&PAR.fl[pinned.par]===2)h+='<div class="note"><b>Zone inferred.</b> This parcel is hidden under a street-name label on the City\'s map, or is too small to read, so its zone is taken from the first-reading map or neighboring parcels. Confirm with the City.</div>';
+  if(hasPar&&PAR.fl[pinned.par]===1)h+='<div class="note"><b>More than one zone.</b> The City\'s map shows more than one zone color on this parcel. The zone here covers most of it. Click other parts of the parcel on the map to check, and confirm with the City.</div>';
   if(z.note)h+='<div class="note">'+esc(z.note)+'</div>';
   if(pinned.pt){
     const ol=ovList(pinned.ov);
@@ -285,7 +308,7 @@ function renderCard(){
 }
 function pin(p){
   pinned=p&&p.ids&&p.ids.length?p:null;
-  renderCard();syncLegend();paint();drawPin();
+  renderCard();syncLegend();paint();drawPin();drawParcel();
   if(pinned&&window.matchMedia('(max-width:860px)').matches&&pinned.pt)card.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
 
@@ -469,8 +492,70 @@ function setMode(s){simple=s;$('modeAll').setAttribute('aria-pressed',!s);$('mod
 $('modeAll').onclick=()=>setMode(false);$('modeSimple').onclick=()=>setMode(true);
 
 const about=$('about');$('aboutBtn').onclick=()=>{try{about.showModal()}catch(e){about.setAttribute('open','')}};$('aboutClose').onclick=()=>about.close();about.addEventListener('click',e=>{if(e.target===about)about.close()});
+/* ---------- address and parcel search ---------- */
+let PAR=null,PC=null,PADDR=[],ADDR=[],parEl=null,sugItems=[],sugOn=-1;
+const qEl=$('q'),sugEl=$('sug');
+const ABBR={street:'st',avenue:'ave',av:'ave',boulevard:'blvd',drive:'dr',court:'ct',lane:'ln',road:'rd',place:'pl',circle:'cir',highway:'hwy',parkway:'pky',pkwy:'pky',terrace:'ter',north:'n',south:'s',east:'e',west:'w',first:'1st',second:'2nd',third:'3rd',fourth:'4th',fifth:'5th',sixth:'6th',seventh:'7th',eighth:'8th',ninth:'9th',tenth:'10th'};
+function drawParcel(){
+  if(!parEl){parEl=document.createElementNS(NS,'g');parEl.setAttribute('class','parline');svg.insertBefore(parEl,pinEl)}
+  if(!pinned||pinned.par==null||!PAR){parEl.innerHTML='';return}
+  const i=pinned.par;let d='',o=PAR.ro[i]*2,end=o+PAR.rn[i]*2;
+  while(o<end){const n=PC[o+1];o+=2;for(let j=0;j<n;j++,o+=2)d+=(j?'L':'M')+(PC[o]/8)+' '+(PC[o+1]/8);d+='Z'}
+  parEl.innerHTML='<path d="'+d+'" stroke="#fff" stroke-width="6"></path><path d="'+d+'" stroke="#18222d" stroke-width="2.5"></path>';
+}
+function goParcel(i){
+  const z=PAR.z[i],b=PAR.bb[i],r=map.getBoundingClientRect();
+  touched=true;$('hint').style.display='none';
+  const pad=260;k=Math.max(kFit,Math.min(3.2,r.width/(b[2]-b[0]+pad),r.height/(b[3]-b[1]+pad)));
+  tx=r.width/2-(b[0]+b[2])/2*k;ty=r.height/2-(b[1]+b[3])/2*k;clampView();apply();
+  pin({ids:[z],pt:[PAR.x[i],PAR.y[i]],ov:PAR.ov[i],gp:PAR.gp[i],pud:PD.has(z)?PAR.pud[i]:0,par:i});
+}
+function normQ(s){return s.toLowerCase().replace(/[.,#]/g,' ').split(/\s+/).filter(Boolean).map(w=>ABBR[w]||w)}
+function findMatches(raw){
+  const s=raw.trim();if(s.length<2)return null;
+  const digits=s.replace(/[^0-9]/g,'');
+  if(/^[0-9 \-]+$/.test(s)&&(s.includes('-')||digits.length>=6)){
+    const out=[];for(let i=0;i<PAR.apn.length&&out.length<8;i++)if(PAR.apn[i].replace(/-/g,'').startsWith(digits))out.push({i,main:PAR.apn[i],side:PADDR[i]||''});
+    return out;
+  }
+  const tk=normQ(s);let num=null;if(/^[0-9]+[a-z]?$/.test(tk[0]))num=tk.shift();else{const j=tk.findIndex(w=>/^[0-9]+$/.test(w));if(j>0)num=tk.splice(j,1)[0]}
+  if(num&&tk[0]==='1/2'){num+=' 1/2';tk.shift()}
+  const out=[];
+  for(const a of ADDR){
+    if(num&&!a.n.startsWith(num))continue;
+    let ok=true;for(const w of tk){if(!a.w.some(x=>x.startsWith(w))){ok=false;break}}
+    if(!ok)continue;
+    out.push({i:a.i,main:a.l,side:PAR.apn[a.i],sc:(num&&a.n===num?0:1)+(tk.length&&a.w[0].startsWith(tk[0])?0:0.5)});
+    if(out.length>400)break;
+  }
+  out.sort((x,y)=>x.sc-y.sc);return out.slice(0,8);
+}
+function showSug(list){
+  sugItems=list||[];sugOn=sugItems.length?0:-1;
+  if(list===null){sugEl.hidden=true;qEl.setAttribute('aria-expanded','false');return}
+  sugEl.innerHTML=sugItems.length?sugItems.map((m,j)=>'<li role="option" data-j="'+j+'"'+(j===0?' class="on"':'')+'><span>'+esc(m.main)+'</span><span class="ap">'+esc(m.side)+'</span></li>').join(''):'<li class="none">No match. Try a house number and street, like 11 English St, or a parcel number.</li>';
+  sugEl.hidden=false;qEl.setAttribute('aria-expanded','true');
+}
+function choose(j){const m=sugItems[j];if(!m)return;qEl.value=m.main;showSug(null);qEl.blur();goParcel(m.i)}
+qEl.addEventListener('input',()=>{if(PAR)showSug(findMatches(qEl.value))});
+qEl.addEventListener('focus',()=>{if(PAR&&qEl.value.trim().length>=2)showSug(findMatches(qEl.value))});
+qEl.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!sugItems.length)return;e.preventDefault();sugOn=(sugOn+(e.key==='ArrowDown'?1:-1)+sugItems.length)%sugItems.length;[...sugEl.children].forEach((li,j)=>li.classList.toggle('on',j===sugOn));sugEl.children[sugOn].scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'){e.preventDefault();if(sugOn>=0)choose(sugOn)}
+  else if(e.key==='Escape'){e.stopPropagation();showSug(null)}
+});
+sugEl.addEventListener('pointerdown',e=>{const li=e.target.closest('li[data-j]');if(li){e.preventDefault();choose(+li.dataset.j)}});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#searchBox'))showSug(null)});
+function loadParcels(){
+  fetch('parcels.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+    const bin=atob(d.c),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+    PC=new Int16Array(u8.buffer);PADDR=new Array(d.apn.length);
+    for(const st in d.st){const a=d.st[st],w=st.toLowerCase().split(/\s+/);for(let j=0;j<a.length;j+=2){const l=a[j]+' '+st;ADDR.push({n:String(a[j]).toLowerCase(),w,l,i:a[j+1]});if(!PADDR[a[j+1]])PADDR[a[j+1]]=l}}
+    PAR=d;$('searchBox').hidden=false;
+  }).catch(()=>{});
+}
 /* ---------- boot ---------- */
-buildLegend();buildLabels();renderCard();fit();
+buildLegend();buildLabels();renderCard();fit();loadParcels();
 const base=$('base');base.onload=()=>{$('loading').style.display='none'};base.src='__BASE__';
 const gi=new Image();
 gi.onload=()=>{

@@ -8,6 +8,7 @@ The City's map uses 36 colors. This version lets you:
 
 - **Hover** to see a zone's plain name and a one-line description.
 - **Click** to pin a spot and see density, height limit, floor area ratio, the former zone name, the General Plan land use for that parcel, and where the rules sit in the ordinance. The rest of the map fades so you can see where else that zone applies.
+- **Search by address or parcel number** to jump to a property and see its proposed zone.
 - **Find a zone** by clicking it in the legend.
 - **Switch to 7 simple groups** for a quieter picture.
 - **Turn on overlays**: flood plain, historic districts and landmarks, senior mobile home parks, fairgrounds, T6-Open.
@@ -24,6 +25,7 @@ The City's map uses 36 colors. This version lets you:
 | Changes since first reading | City of Petaluma, Exhibit E, Summary of Zoning Ordinance Changes (revised December 7, 2026), and a comparison with the November 9, 2026 version of Exhibit C |
 | Zone names, descriptions, standards | City of Petaluma, Exhibit B, Amendments in Clean (December 7, 2026), compared with the November 9, 2026 version |
 | Parcels, General Plan land use, street names, PUD/PCD names | City of Petaluma public GIS, `maps.cityofpetaluma.net`, downloaded November 10, 2026 |
+| Addresses and parcel numbers for search | City of Petaluma public GIS, parcel and address layers, downloaded December 1, 2026 |
 
 ## Versions
 
@@ -33,7 +35,8 @@ The City's map uses 36 colors. This version lets you:
 ## What is in this repository
 
 ```
-public/index.html      The map. One self-contained file; this is what gets deployed.
+public/index.html      The map. This and parcels.json are what gets deployed.
+public/parcels.json    Search index: addresses, parcel numbers, outlines and each parcel's zone.
 CAVEATS.md             What the map can and cannot tell you.
 src/template.html      Page layout, styles and script.
 src/zones.py           Zone text, overlay text and street labels. Edit this to fix wording.
@@ -64,7 +67,7 @@ The scripts in `pipeline/` are the working scripts that turned the City's PDF an
    - Build output directory: `public`
 4. Save and deploy. Every push to the main branch redeploys the site.
 
-The page loads its fonts from Google Fonts and nothing else from outside.
+The page loads its fonts from Google Fonts and nothing else from outside. Searches run in the visitor's browser against `parcels.json`; nothing typed is sent anywhere.
 
 ## License
 
