@@ -199,6 +199,7 @@ dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums}
 <li>About 850 parcels show more than one zone color. Inside those, and along streets and waterways, the zone is read pixel by pixel and can be off by a few map pixels (one pixel is about 14 feet).</li>
 <li>Where a zone implements a single General Plan designation, the zone read from the map matches the parcel's designation in the City's GIS for about 98.5% of parcels. The rest may be real differences between the two City datasets or reading errors.</li>
 <li>A searched parcel shows the zone that covers most of it. About 1,500 parcels are flagged as inferred, because they are hidden under a label or too small to read, and about 950 as showing more than one zone. The search says so on each one.</li>
+<li>About 100 parcels have no zone color on the City's map, mostly private streets, creek corridors and rights-of-way, plus a small detached piece of the city near Adobe Road. The search reports these as "No zone shown".</li>
 <li>Pointing at a street shows the nearest zone within about 60 feet. Streets themselves are not zoned on this map.</li>
 <li>Overlay areas (flood plain, historic districts, senior mobile home parks, fairgrounds, T6-Open) are traced from the City's overlay sheet and are approximate. Four senior mobile home park areas were traced; the ordinance refers to five. Seventeen historic landmark stars were found; a few more may be hidden under labels.</li>
 <li>PUD and PCD names come from the City's current zoning layer (2008 ordinance). They cover about 95% of the proposed PUD and PCD land and may be out of date where districts have changed.</li>
@@ -284,6 +285,11 @@ function renderCard(){
     card.innerHTML='<p class="eyebrow">Showing a group</p><div class="zhead"><span class="chip" style="background:'+g.col+'"></span><div><p class="zname">'+esc(g.n)+'</p><div class="zcode">'+pinned.ids.map(i=>ZONES[i-1].c).join(' · ')+'</div></div></div><p>Everything else on the map is faded. Click a spot or a zone in the list for specifics.</p><button class="clear" id="clr">Clear selection</button>';
     $('clr').onclick=()=>pin(null);return;
   }
+  if(!pinned.ids.length){
+    const i=pinned.par,ol=ovList(pinned.ov||0);
+    card.innerHTML='<div class="parhead"><div class="ad">'+esc(PADDR[i]||'No street address on file')+'</div><div class="apn">Parcel no. '+esc(PAR.apn[i])+'</div></div><p class="eyebrow">No zone shown</p><p style="margin-top:0">The City\'s map shows no zone color on this parcel. That is usual for streets, private roads, creek corridors and other rights-of-way. Ask the City if you need its zoning.</p>'+(pinned.gp?'<dl><dt>General Plan here</dt><dd>'+esc(GPN[pinned.gp-1])+'</dd></dl>':'')+(ol.length?'<div class="ovhere"><b>Also applies at this spot</b>'+ol.map(o=>esc(o.short)).join(' · ')+'</div>':'')+'<button class="clear" id="clr">Clear selection</button>';
+    $('clr').onclick=()=>pin(null);return;
+  }
   const z=ZONES[pinned.ids[0]-1],g=G[z.g];
   const hasPar=pinned.par!=null&&PAR;
   let h=hasPar?'<div class="parhead"><div class="ad">'+esc(PADDR[pinned.par]||'No street address on file')+'</div><div class="apn">Parcel no. '+esc(PAR.apn[pinned.par])+'</div></div>':'';
@@ -310,7 +316,7 @@ function renderCard(){
   card.innerHTML=h;$('clr').onclick=()=>pin(null);
 }
 function pin(p){
-  pinned=p&&p.ids&&p.ids.length?p:null;
+  pinned=p&&((p.ids&&p.ids.length)||p.par!=null)?p:null;
   renderCard();syncLegend();paint();drawPin();drawParcel();
   if(pinned&&window.matchMedia('(max-width:860px)').matches&&pinned.pt)card.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
@@ -326,7 +332,7 @@ function paint(){
     for(let i=0;i<u.length;i++)u[i]=(O[i]&bit)?(sl&&Z[i]?sl[Z[i]-1]:0):V;
     sctx.putImageData(img,0,0);return;
   }
-  const hl=hoverSet||(pinned?new Set(pinned.ids):null);
+  const hl=hoverSet||(pinned&&pinned.ids.length?new Set(pinned.ids):null);
   if(!hl&&!simple){sctx.clearRect(0,0,GW,GH);return}
   const VEIL=rgba('#ffffff',hl?196:0),lut=new Uint32Array(ZONES.length+1);
   lut[0]=hl?VEIL:0;const WHITE=rgba('#ffffff',255),fillStreets=simple&&!hl&&C;
@@ -517,7 +523,7 @@ function goParcel(i){
   touched=true;$('hint').style.display='none';
   const pad=260;k=Math.max(kFit,Math.min(3.2,r.width/(b[2]-b[0]+pad),r.height/(b[3]-b[1]+pad)));
   tx=r.width/2-(b[0]+b[2])/2*k;ty=r.height/2-(b[1]+b[3])/2*k;clampView();apply();
-  pin({ids:[z],pt:[PAR.x[i],PAR.y[i]],ov:PAR.ov[i],gp:PAR.gp[i],pud:PD.has(z)?PAR.pud[i]:0,par:i});
+  pin({ids:z?[z]:[],pt:[PAR.x[i],PAR.y[i]],ov:PAR.ov[i],gp:PAR.gp[i],pud:z&&PD.has(z)?PAR.pud[i]:0,par:i});
 }
 function normQ(s){return s.toLowerCase().replace(/[.,#]/g,' ').split(/\s+/).filter(Boolean).map(w=>ABBR[w]||w)}
 function findMatches(raw){
