@@ -117,11 +117,11 @@ dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums}
   <header>
     <div>
       <h1>Petaluma Proposed Zoning Map</h1>
-      <div class="sub">Exhibit C draft of November 9, 2026, made clickable. Unofficial reading aid.</div>
+      <div class="sub">Second-reading map of December 7, 2026 (Exhibit C), made clickable. Unofficial reading aid.</div>
     </div>
     <button class="aboutbtn" id="aboutBtn">About &amp; caveats</button>
     <div class="seg" role="group" aria-label="Map colors">
-      <button id="modeAll" aria-pressed="true">All 37 zones</button>
+      <button id="modeAll" aria-pressed="true">All 36 zones</button>
       <button id="modeSimple" aria-pressed="false">7 simple groups</button>
     </div>
   </header>
@@ -133,17 +133,17 @@ dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums}
       <div class="ovs" id="ovs"></div>
     </section>
     <section class="fine">
-      <p>Built from the City's Exhibit C map image and Exhibit B (Amendments in Clean), both dated November 9, 2026. The zone under your pointer is read from the map's colors, so results on very small parcels and along zone edges can be off. Checked against the City's parcel layer, zones and General Plan designations agree on over 99% of land away from zone edges.</p>
-      <p>Street names and label positions come from the City of Petaluma's public GIS street layer. Overlay areas are traced from the Exhibit C overlay page. General Plan land use comes from the City's adopted General Plan 2050 parcel layer. PUD and PCD names come from the City's current zoning layer (2008 ordinance) and may not match the proposal everywhere.</p>
-      <p>This is a draft proposal. For any decision about a property, confirm with the City of Petaluma.</p>
+      <p>Built from the City's second-reading zoning map (Exhibit C, December 7, 2026). Each parcel takes the zone color that covers it on that map. Zone descriptions come from the first-reading ordinance text (Exhibit B, November 9, 2026), updated from the City's summary of changes (Exhibit E, December 7, 2026).</p>
+      <p>General Plan land use, parcel shapes, street names and PUD and PCD names come from the City of Petaluma's public GIS. Overlay areas are traced from the City's overlay sheet.</p>
+      <p>This zoning is proposed, not adopted. For any decision about a property, confirm with the City of Petaluma. See About &amp; caveats.</p>
     </section>
   </aside>
   <div class="mapwrap">
     <div id="map" tabindex="0" aria-label="Zoning map. Drag to move, scroll or pinch to zoom, click a spot for its zone.">
       <div id="stage">
         <img id="base" alt="" draggable="false">
-        <canvas id="shade" width="1650" height="1275"></canvas>
-        <canvas id="ovc" width="1650" height="1275"></canvas>
+        <canvas id="shade" width="2200" height="1700"></canvas>
+        <canvas id="ovc" width="2200" height="1700"></canvas>
         <svg id="labels" viewBox="0 0 3300 2550" aria-hidden="true"></svg>
       </div>
     </div>
@@ -159,25 +159,32 @@ dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums}
 </div>
 <dialog id="about" aria-labelledby="aboutT"><div class="dlg">
 <h2 id="aboutT">About this map</h2>
-<p>An unofficial, clickable reading aid for the City of Petaluma's proposed citywide zoning map (Exhibit C, draft dated November 9, 2026). It is not a City product and the zoning it shows has not been adopted. For any decision about a property, confirm with the City of Petaluma Planning Division.</p>
+<p>An unofficial, clickable reading aid for the City of Petaluma's proposed citywide zoning map, as presented for second reading (Exhibit C, December 7, 2026). It is not a City product and the zoning it shows has not been adopted. For any decision about a property, confirm with the City of Petaluma Planning Division.</p>
+<h3>What changed since first reading</h3>
+<ul>
+<li>Floodway inside the Central Petaluma Specific Plan area is now mapped as P-FW. The first-reading map used a separate CS-FW label.</li>
+<li>About 10 acres near Old Redwood Highway at the north end of the city changed from PCD to CI-BP. This was found by comparing the two maps and is not listed in the City's summary of changes. Turn on "Changed since first reading" under Overlays to see it.</li>
+<li>The City's summary says 3100 Lakeville Highway stays in the Lakeville Business Park PCD. It appears as PCD on both maps.</li>
+<li>The overlay sheet now marks historic landmarks with stars.</li>
+</ul>
 <h3>Where the information comes from</h3>
 <ul>
-<li><b>Zones</b> are read from the colors of the Exhibit C map image, not from parcel records.</li>
-<li><b>Zone descriptions and standards</b> are short paraphrases of Exhibit B (Amendments in Clean, November 9, 2026). Footnotes and exceptions in the tables are left out.</li>
+<li><b>Zones</b> are read from the colors of the City's map image and assigned parcel by parcel, using parcel shapes from the City's public GIS. The City had not published the proposed zoning as GIS data.</li>
+<li><b>Zone descriptions and standards</b> are short paraphrases of the first-reading ordinance text (Exhibit B, November 9, 2026), with additions from the City's summary of changes (Exhibit E, revised December 7, 2026). The second-reading ordinance text itself was not reviewed. Footnotes and exceptions in the tables are left out.</li>
 <li><b>General Plan land use, street names and PUD/PCD names</b> come from the City's public GIS layers, downloaded November 10, 2026.</li>
 </ul>
 <h3>Known limits</h3>
 <ul>
-<li>Along zone edges and on very small parcels the zone shown can be off by a few map pixels (one pixel is about 12 feet). Away from edges, zones agree with the City's parcel-level General Plan layer on over 99% of land.</li>
-<li>Pointing at a street shows the nearest zone within about 70 feet. Streets themselves are not zoned on this map.</li>
-<li>Overlay areas (flood plain, historic districts, senior mobile home parks, fairgrounds, T6-Open) are traced from the Exhibit C overlay page and are approximate. Four senior mobile home park areas were traced; the ordinance refers to five.</li>
+<li>About 1,100 parcels sit under street-name labels printed on the City's map, so their color cannot be seen. Their zone is taken from the first-reading map or from neighboring parcels.</li>
+<li>About 850 parcels show more than one zone color. Inside those, and along streets and waterways, the zone is read pixel by pixel and can be off by a few map pixels (one pixel is about 14 feet).</li>
+<li>Where a zone implements a single General Plan designation, the zone read from the map matches the parcel's designation in the City's GIS for about 98.5% of parcels. The rest may be real differences between the two City datasets or reading errors.</li>
+<li>Pointing at a street shows the nearest zone within about 60 feet. Streets themselves are not zoned on this map.</li>
+<li>Overlay areas (flood plain, historic districts, senior mobile home parks, fairgrounds, T6-Open) are traced from the City's overlay sheet and are approximate. Four senior mobile home park areas were traced; the ordinance refers to five. Seventeen historic landmark stars were found; a few more may be hidden under labels.</li>
 <li>PUD and PCD names come from the City's current zoning layer (2008 ordinance). They cover about 95% of the proposed PUD and PCD land and may be out of date where districts have changed.</li>
-<li>The map legend labels floodway inside the Central Petaluma Specific Plan as CS-FW. The ordinance text says that land is zoned P-FW.</li>
 <li>The ordinance establishes two zones, R-RR and MU-TC, that do not appear in the map legend.</li>
 <li>For Central Petaluma Specific Plan zones, building standards live in the SmartCode and are referenced here, not summarized.</li>
 <li>The "7 simple groups" view is this map's own grouping, not a classification in the ordinance.</li>
 <li>"Share of map" figures are estimates from pixel counts and leave out streets.</li>
-<li>Street labels and the scale bar are placed by fitting the City's street layer to the map image, so positions are approximate.</li>
 </ul>
 <p style="margin-top:14px"><button class="clear" id="aboutClose" style="margin:0">Close</button></p>
 </div></dialog>
@@ -191,11 +198,12 @@ const PUDN=__PUDN__;
 let GPg=null,PUg=null;
 const PD=new Set(ZONES.map((z,i)=>z.g==='pd'?i+1:0).filter(Boolean));
 
-const W=3300,H=2550,GW=1650,GH=1275,BBOX=[430,30,3290,2510];
+const W=3300,H=2550,GW=2200,GH=1700,CELL=W/GW,BBOX=[700,190,3140,2330];
+const STARS=__STARS__;
 const $=id=>document.getElementById(id);
 const map=$('map'),stage=$('stage'),tip=$('tip'),card=$('card'),svg=$('labels');
 const G=Object.fromEntries(GROUPS.map(g=>[g.k,g]));
-let Z=null,O=null,k=1,tx=0,ty=0,kFit=1,touched=false;
+let Z=null,O=null,C=null,k=1,tx=0,ty=0,kFit=1,touched=false;
 let simple=false,pinned=null,hoverSet=null,ovOn=new Set();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const zcol=z=>simple?G[z.g].col:z.col;
@@ -215,7 +223,7 @@ function buildLegend(){
     for(const id of ids){
       const z=ZONES[id-1];
       const b=document.createElement('button');b.className='row';b.dataset.z=id;
-      b.innerHTML='<span class="chip"></span><span class="code">'+esc(z.c)+'</span><span class="nm">'+esc(z.n)+(z.by.startsWith('Smart')||z.c==='CS-FW'?'<span class="sp" title="Inside the Central Petaluma Specific Plan area">CPSP</span>':'')+'</span>';
+      b.innerHTML='<span class="chip"></span><span class="code">'+esc(z.c)+'</span><span class="nm">'+esc(z.n)+(z.by.startsWith('Smart')?'<span class="sp" title="Inside the Central Petaluma Specific Plan area">CPSP</span>':'')+'</span>';
       b.onclick=()=>pin({ids:[id]});
       b.onmouseenter=()=>{hoverSet=new Set([id]);paint()};b.onmouseleave=()=>{hoverSet=null;paint()};
       sec.appendChild(b);
@@ -226,7 +234,7 @@ function buildLegend(){
   OVERLAYS.forEach((o,i)=>{
     const l=document.createElement('label');l.title=o.d;
     l.innerHTML='<input type="checkbox" id="ov_'+o.k+'"><span class="sw" style="color:'+o.col+'"></span>'+esc(o.n);
-    l.querySelector('input').onchange=e=>{e.target.checked?ovOn.add(i):ovOn.delete(i);paintOv()};
+    l.querySelector('input').onchange=e=>{e.target.checked?ovOn.add(i):ovOn.delete(i);if(o.k==='lm'){if(starEl)starEl.style.display=e.target.checked?'':'none'}else paintOv()};
     ov.appendChild(l);
   });
   syncLegend();
@@ -268,7 +276,7 @@ function renderCard(){
   if(z.note)h+='<div class="note">'+esc(z.note)+'</div>';
   if(pinned.pt){
     const ol=ovList(pinned.ov);
-    if(ol.length)h+='<div class="ovhere"><b>Overlays at this spot</b>'+ol.map(o=>esc(o.short)).join(' · ')+'<br>'+esc(ol[0].d)+'</div>';
+    if(ol.length)h+='<div class="ovhere"><b>Also applies at this spot</b>'+ol.map(o=>'<div style="margin-top:4px"><span style="font-weight:600">'+esc(o.short)+'.</span> '+esc(o.d)+'</div>').join('')+'</div>';
   }
   h+='<div class="ref">Exhibit B: '+esc(z.ref)+'</div><button class="clear" id="clr">Clear selection</button>';
   card.innerHTML=h;$('clr').onclick=()=>pin(null);
@@ -287,10 +295,10 @@ function paint(){
   const hl=hoverSet||(pinned?new Set(pinned.ids):null);
   if(!hl&&!simple){sctx.clearRect(0,0,GW,GH);return}
   const VEIL=rgba('#ffffff',hl?196:0),lut=new Uint32Array(ZONES.length+1);
-  lut[0]=hl?VEIL:0;
+  lut[0]=hl?VEIL:0;const WHITE=rgba('#ffffff',255),fillStreets=simple&&!hl&&C;
   ZONES.forEach((z,i)=>{const id=i+1;lut[id]=(hl&&!hl.has(id))?VEIL:(simple?rgba(G[z.g].col,255):0)});
   const img=sctx.createImageData(GW,GH),u=new Uint32Array(img.data.buffer);
-  for(let i=0;i<u.length;i++)u[i]=lut[Z[i]];
+  for(let i=0;i<u.length;i++){const z=Z[i];u[i]=z?lut[z]:(fillStreets&&C[i]?WHITE:lut[0])}
   sctx.putImageData(img,0,0);
 }
 function paintOv(){
@@ -298,10 +306,10 @@ function paintOv(){
   if(!O||!ovOn.size)return;
   const img=octx.createImageData(GW,GH),u=new Uint32Array(img.data.buffer);
   const line=OVERLAYS.map(o=>rgba(o.col,235)),fill=OVERLAYS.map(o=>rgba(o.col,46));
-  let mask=0;ovOn.forEach(i=>mask|=1<<i);
+  let mask=0;ovOn.forEach(i=>{if(i<7)mask|=1<<i});
   for(let y=1;y<GH-1;y++)for(let x=1;x<GW-1;x++){
     const i=y*GW+x,b=O[i]&mask;if(!b)continue;
-    for(let j=5;j>=0;j--){
+    for(let j=6;j>=0;j--){
       if(!(b&(1<<j)))continue;
       const m=1<<j,edge=!(O[i-1]&m)||!(O[i+1]&m)||!(O[i-GW]&m)||!(O[i+GW]&m);
       const hatch=(j%2?(x-y):(x+y))%5===0;
@@ -313,9 +321,9 @@ function paintOv(){
 
 /* ---------- labels ---------- */
 const NS='http://www.w3.org/2000/svg',lblEls=[];
-let pinEl=null;
+let pinEl=null,starEl=null;const starEls=[];
 function buildLabels(){
-  const sb=document.createElementNS(NS,'path');sb.setAttribute('d','M560 2420h453.2M560 2408v24M786.6 2413v14M1013.2 2408v24');
+  const sb=document.createElementNS(NS,'path');sb.setAttribute('d','M900 2285h381.1M900 2273v24M1090.5 2278v14M1281.1 2273v24');
   sb.setAttribute('style','fill:none;stroke:#18222d;stroke-width:2;vector-effect:non-scaling-stroke');svg.appendChild(sb);
   for(const L of LABELS){
     const g=document.createElementNS(NS,'g');
@@ -329,15 +337,18 @@ function buildLabels(){
     }
     svg.appendChild(g);lblEls.push([g,L]);
   }
+  starEl=document.createElementNS(NS,'g');starEl.style.display='none';svg.appendChild(starEl);
+  for(const s of STARS){const g=document.createElementNS(NS,'g');g.innerHTML='<path d="M0 -11L2.6 -3.6 10.5 -3.4 4.2 1.4 6.5 8.9 0 4.4 -6.5 8.9 -4.2 1.4 -10.5 -3.4 -2.6 -3.6Z" fill="#111" stroke="#fff" stroke-width="1.5"></path>';starEl.appendChild(g);starEls.push([g,s])}
   pinEl=document.createElementNS(NS,'g');pinEl.setAttribute('class','pin');pinEl.innerHTML='<circle r="9"></circle><circle r="9"></circle>';pinEl.style.display='none';svg.appendChild(pinEl);
 }
 function layoutLabels(){
   const s=1/k;
   for(const [g,L] of lblEls){
-    const lv=L.lvl||0,show=lv===0||(lv===1&&k>=0.24)||(lv===2&&k>=0.42);
+    const lv=L.lvl||0,show=(!L.so||simple)&&(lv===0||(lv===1&&k>=0.24)||(lv===2&&k>=0.42));
     g.style.display=show?'':'none';
     g.setAttribute('transform','translate('+L.x+' '+L.y+') rotate('+(L.a||0)+') scale('+s+')');
   }
+  for(const [g,p] of starEls)g.setAttribute('transform','translate('+p[0]+' '+p[1]+') scale('+Math.max(s,0.8)+')');
   drawPin();
 }
 function drawPin(){
@@ -364,7 +375,7 @@ function zoomAt(cx,cy,f){
   const mx=(cx-tx)/k,my=(cy-ty)/k;k=nk;tx=cx-mx*k;ty=cy-my*k;clampView();apply();
 }
 function lookup(cx,cy){
-  const mx=(cx-tx)/k,my=(cy-ty)/k,gx=Math.floor(mx/2),gy=Math.floor(my/2);
+  const mx=(cx-tx)/k,my=(cy-ty)/k,gx=Math.floor(mx/CELL),gy=Math.floor(my/CELL);
   if(!Z||gx<0||gy<0||gx>=GW||gy>=GH)return null;
   let z=Z[gy*GW+gx],bx=gx,by=gy;
   if(!z){
@@ -375,7 +386,7 @@ function lookup(cx,cy){
     }
   }
   if(!z)return null;
-  const ci=by*GW+bx;return{z,ov:O[ci]|O[gy*GW+gx],pt:[mx,my],gp:GPg?GPg[ci]:0,pud:(PUg&&PD.has(z))?PUg[ci]:0};
+  const ci=by*GW+bx;let lm=0;for(const s of STARS)if(Math.hypot(s[0]-mx,s[1]-my)<14){lm=128;break}return{z,ov:O[ci]|O[gy*GW+gx]|lm,pt:[mx,my],gp:GPg?GPg[ci]:0,pud:(PUg&&PD.has(z))?PUg[ci]:0};
 }
 const pts=new Map();let drag=null,pinch=null,moved=false;
 const local=e=>{const r=map.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
@@ -452,7 +463,7 @@ function hover(p){
 }
 
 /* ---------- mode ---------- */
-function setMode(s){simple=s;$('modeAll').setAttribute('aria-pressed',!s);$('modeSimple').setAttribute('aria-pressed',s);syncLegend();renderCard();paint()}
+function setMode(s){simple=s;$('modeAll').setAttribute('aria-pressed',!s);$('modeSimple').setAttribute('aria-pressed',s);syncLegend();renderCard();paint();layoutLabels()}
 $('modeAll').onclick=()=>setMode(false);$('modeSimple').onclick=()=>setMode(true);
 
 const about=$('about');$('aboutBtn').onclick=()=>{try{about.showModal()}catch(e){about.setAttribute('open','')}};$('aboutClose').onclick=()=>about.close();about.addEventListener('click',e=>{if(e.target===about)about.close()});
@@ -463,8 +474,8 @@ const gi=new Image();
 gi.onload=()=>{
   const c=document.createElement('canvas');c.width=GW;c.height=GH;const x=c.getContext('2d',{willReadFrequently:true});
   x.drawImage(gi,0,0);const d=x.getImageData(0,0,GW,GH).data;
-  Z=new Uint8Array(GW*GH);O=new Uint8Array(GW*GH);
-  for(let i=0,j=0;i<Z.length;i++,j+=4){Z[i]=Math.round(d[j]/6);O[i]=Math.round(d[j+1]/4)}
+  Z=new Uint8Array(GW*GH);O=new Uint8Array(GW*GH);C=new Uint8Array(GW*GH);
+  for(let i=0,j=0;i<Z.length;i++,j+=4){Z[i]=Math.round(d[j]/6);O[i]=Math.round(d[j+1]/2);C[i]=d[j+2]>127?1:0}
   paint();paintOv();
 };
 gi.src='__GRID__';

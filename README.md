@@ -1,14 +1,17 @@
 # Petaluma Proposed Zoning Map
 
-An unofficial, clickable version of the City of Petaluma's proposed citywide zoning map (Exhibit C, draft of November 9, 2026).
+An unofficial, clickable version of the City of Petaluma's proposed citywide zoning map, as presented for second reading (Exhibit C, December 7, 2026).
 
-The City's map uses 37 colors and no street names. This version lets you:
+Live at https://petaluma-zoning-map.pages.dev/
+
+The City's map uses 36 colors. This version lets you:
 
 - **Hover** to see a zone's plain name and a one-line description.
 - **Click** to pin a spot and see density, height limit, floor area ratio, the former zone name, the General Plan land use for that parcel, and where the rules sit in the ordinance. The rest of the map fades so you can see where else that zone applies.
 - **Find a zone** by clicking it in the legend.
 - **Switch to 7 simple groups** for a quieter picture.
-- **Turn on overlays**: flood plain, historic districts, senior mobile home parks, fairgrounds, T6-Open.
+- **Turn on overlays**: flood plain, historic districts and landmarks, senior mobile home parks, fairgrounds, T6-Open.
+- **See what changed since first reading.**
 - **See PUD and PCD names** and the General Plan land use underneath them.
 
 **This is not a City product and the zoning it shows has not been adopted. See [CAVEATS.md](CAVEATS.md).** The same caveats are available in the map under "About & caveats".
@@ -17,9 +20,15 @@ The City's map uses 37 colors and no street names. This version lets you:
 
 | What | Source |
 |---|---|
-| Zone boundaries, overlays | City of Petaluma, Attachment 1, Exhibit C, Citywide Zoning Map (November 9, 2026) |
-| Zone names, descriptions, standards | City of Petaluma, Attachment 1, Exhibit B, Amendments in Clean (November 9, 2026) |
-| General Plan land use, street names, PUD/PCD names | City of Petaluma public GIS, `maps.cityofpetaluma.net`, downloaded November 10, 2026 |
+| Zone boundaries, overlays | City of Petaluma, Exhibit C, City of Petaluma Zoning Map (December 7, 2026), Sheets 2, 2.A and 3 |
+| Changes since first reading | City of Petaluma, Exhibit E, Summary of Zoning Ordinance Changes (revised December 7, 2026), and a comparison with the November 9, 2026 version of Exhibit C |
+| Zone names, descriptions, standards | City of Petaluma, Attachment 1, Exhibit B, Amendments in Clean (November 9, 2026), with additions from Exhibit E |
+| Parcels, General Plan land use, street names, PUD/PCD names | City of Petaluma public GIS, `maps.cityofpetaluma.net`, downloaded November 10, 2026 |
+
+## Versions
+
+- **December 2026, second reading.** Rebuilt on the December 7 map. Zones are now assigned parcel by parcel. CS-FW is gone, one area near Old Redwood Highway changed from PCD to CI-BP, historic landmarks were added, and the flood overlay and residential notes were updated from Exhibit E.
+- **November 2026, first reading.** First version, built on the November 9 map.
 
 ## What is in this repository
 

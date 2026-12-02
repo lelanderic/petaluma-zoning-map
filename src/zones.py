@@ -166,19 +166,13 @@ ZONES = [
          std=[["Allowed uses", "Same as the P-PSP zone (Zoning Ordinance Table 4.4)"],
               ["Building standards", "SmartCode urban standards do not apply; General Plan designation standards do"]],
          ref="SmartCode §2.40(B) (Exhibit B, SmartCode Section 2)"),
-    dict(c="CS-FW", n="Floodway (Central Petaluma)", g="fw",
-         s="Floodway inside the Central Petaluma Specific Plan area. Regulated the same as P-FW.",
-         gp="Floodway (FW)", was="CS (part)", by=ZO,
-         std=[["Uses and standards", "Zoning Ordinance Chapters 4 and 6; SmartCode standards do not apply"]],
-         note="The map legend labels this CS-FW. The ordinance text says the SmartCode establishes no floodway zone and that this land is zoned P-FW (Table 2-1, note 6; SmartCode §2.30(D)).",
-         ref="Table 2-1 note 6 · SmartCode §2.30(D) · Chapter 6"),
 ]
 
 OVERLAYS = [
     dict(k="fp100", n="Flood plain: FEMA 100-year", short="100-year floodplain", col="#3D6FD6",
-         d="Flood Plain/Flood Prone Area overlay (-FP). Chapter 6 applies in addition to the base zone."),
+         d="Flood overlay (Chapter 6). A new building's lowest floor must be at least 2 feet above the base flood elevation, and no new building is allowed where the base flood depth is 2 feet or more."),
     dict(k="fp500", n="Flood plain: FEMA 500-year", short="500-year floodplain", col="#1FA890",
-         d="Flood Plain/Flood Prone Area overlay (-FP). Chapter 6 applies in addition to the base zone."),
+         d="Flood overlay (Chapter 6), which now extends to the 500-year floodplain. A new building's floor must be at least 1 foot above the design flood elevation."),
     dict(k="hist", n="Historic district", short="Historic District overlay", col="#00226E",
          d="Historic District overlay (-H). See Chapter 15 and the district's guidelines."),
     dict(k="smh", n="Senior mobile home park", short="Senior Mobile Home Park overlay", col="#8A5A12",
@@ -187,8 +181,21 @@ OVERLAYS = [
          d="Fairgrounds overlay (-FG), §5.080."),
     dict(k="t6o", n="T6-Open", short="T6-O Urban Core – Open overlay", col="#111111",
          d="T6-O overlay within T6-ST: allows additional ground-floor uses (SmartCode §2.30(E))."),
+    dict(k="chg", n="Changed since first reading", short="Zone changed since first reading", col="#C4007A",
+         d="On the November 9 first-reading map this land was PCD. The December 7 map shows it as CI-BP."),
+    dict(k="lm", n="Historic landmark", short="Historic landmark", col="#111111",
+         d="Marked with a star on the City's overlay sheet."),
 ]
 
-# Street labels: positions and angles computed from the City's public GIS street centerlines (gis/labels.py).
+# Additions from Exhibit E, Summary of Zoning Ordinance Changes (revised December 7, 2026).
+_Z = {d["c"]: d for d in ZONES}
+for _c in ("R-VLR", "R-RLD", "R-RDIV"):
+    _Z[_c]["std"].append(["By right", "Up to 4 homes on one lot of 3,000 sq ft or more, counting accessory units, without a subdivision (§4.030(E))"])
+for _c in ("R-RLD", "R-RDIV", "R-RMD"):
+    _Z[_c]["std"].append(["Setbacks", "Front and rear as little as 5 ft each, at least 20 ft combined"])
+_Z["P-FW"]["note"] = "Since first reading, floodway inside the Central Petaluma Specific Plan area is mapped as P-FW. The first-reading map labeled it CS-FW."
+_Z["CI-MKR"]["note"] = "Under Chapter 29, a business here generally needs only a zoning clearance. A minor use permit is needed for outdoor activity or storage, an occupant load of 150 to 299, noise, vibration or odors above the standards, regulated industrial wastewater, or new construction in sensitive habitat or the flood overlay. Residential uses are prohibited."
+
+# Street labels: positions and angles computed from the City's public GIS street centerlines (pipeline/place_street_labels.py), shown in the simple-groups view; the detailed view uses the labels printed on the City's map.
 import json as _json
-LABELS = _json.loads(r'''[{"t": "E Washington St", "x": 1696, "y": 1319, "a": -51.9, "lvl": 1}, {"t": "E Washington St", "x": 1924, "y": 1007, "a": -54.2, "lvl": 0}, {"t": "N McDowell Blvd", "x": 1337, "y": 751, "a": 35.9, "lvl": 0}, {"t": "S McDowell Blvd", "x": 2149, "y": 1341, "a": 36.0, "lvl": 1}, {"t": "Sonoma Mountain Pkwy", "x": 1723, "y": 677, "a": 35.9, "lvl": 1}, {"t": "Ely Blvd S", "x": 2329, "y": 1119, "a": 36.0, "lvl": 0}, {"t": "Lakeville Hwy", "x": 2530, "y": 1591, "a": -6.1, "lvl": 0}, {"t": "Petaluma Blvd N", "x": 1384, "y": 1285, "a": 77.5, "lvl": 0}, {"t": "Petaluma Blvd N", "x": 1016, "y": 789, "a": 26.8, "lvl": 2}, {"t": "Petaluma Blvd S", "x": 1677, "y": 1695, "a": 26.4, "lvl": 1}, {"t": "D St", "x": 1484, "y": 1808, "a": -63.6, "lvl": 1}, {"t": "Western Ave", "x": 1287, "y": 1670, "a": -21.9, "lvl": 2}, {"t": "Bodega Ave", "x": 1164, "y": 1576, "a": 2.6, "lvl": 2}, {"t": "Lakeville St", "x": 1664, "y": 1516, "a": 32.6, "lvl": 2}, {"t": "Payran St", "x": 1775, "y": 1414, "a": 35.7, "lvl": 2}, {"t": "Casa Grande Rd", "x": 2491, "y": 1429, "a": -54.3, "lvl": 2}, {"t": "Frates Rd", "x": 2655, "y": 1543, "a": -52.7, "lvl": 2}, {"t": "Old Redwood Hwy", "x": 783, "y": 262, "a": -80.2, "lvl": 2}, {"t": "Caulfield Ln", "x": 2146, "y": 1256, "a": -53.0, "lvl": 2}, {"t": "Corona Rd", "x": 1190, "y": 428, "a": -57.0, "lvl": 2}, {"t": "Rainier Ave", "x": 1670, "y": 832, "a": -48.7, "lvl": 2}, {"t": "Magnolia Ave", "x": 1200, "y": 1239, "a": 11.4, "lvl": 2}, {"t": "101", "x": 1097, "y": 690, "kind": "shield", "lvl": 1}, {"t": "101", "x": 1508, "y": 987, "kind": "shield", "lvl": 0}, {"t": "101", "x": 1957, "y": 1415, "kind": "shield", "lvl": 0}, {"t": "101", "x": 646, "y": 284, "kind": "shield", "lvl": 1}, {"t": "Petaluma River", "x": 2780, "y": 2215, "a": 42, "kind": "water", "lvl": 0}, {"t": "Downtown", "x": 1405, "y": 1612, "kind": "place", "lvl": 1}, {"t": "Fairgrounds", "x": 1800, "y": 1345, "kind": "place", "lvl": 2}, {"t": "0", "x": 560, "y": 2392, "kind": "scale", "lvl": 0}, {"t": "1 mile", "x": 1013, "y": 2392, "kind": "scale", "lvl": 0}, {"t": "N", "x": 500, "y": 2400, "kind": "north", "lvl": 0}]''')
+LABELS = _json.loads(r'''[{"t": "E Washington St", "x": 1779, "y": 1285, "a": -51.9, "lvl": 1, "so": 1}, {"t": "E Washington St", "x": 1971, "y": 1023, "a": -54.2, "lvl": 0, "so": 1}, {"t": "N McDowell Blvd", "x": 1477, "y": 808, "a": 35.9, "lvl": 0, "so": 1}, {"t": "S McDowell Blvd", "x": 2160, "y": 1304, "a": 36.0, "lvl": 1, "so": 1}, {"t": "Sonoma Mountain Pkwy", "x": 1802, "y": 746, "a": 35.9, "lvl": 1, "so": 1}, {"t": "Ely Blvd S", "x": 2311, "y": 1117, "a": 36.0, "lvl": 0, "so": 1}, {"t": "Lakeville Hwy", "x": 2480, "y": 1514, "a": -6.1, "lvl": 0, "so": 1}, {"t": "Petaluma Blvd N", "x": 1517, "y": 1257, "a": 77.5, "lvl": 0, "so": 1}, {"t": "Petaluma Blvd N", "x": 1207, "y": 840, "a": 26.8, "lvl": 2, "so": 1}, {"t": "Petaluma Blvd S", "x": 1763, "y": 1602, "a": 26.4, "lvl": 1, "so": 1}, {"t": "D St", "x": 1601, "y": 1697, "a": -63.6, "lvl": 1, "so": 1}, {"t": "Western Ave", "x": 1435, "y": 1580, "a": -21.9, "lvl": 2, "so": 1}, {"t": "Bodega Ave", "x": 1332, "y": 1501, "a": 2.6, "lvl": 2, "so": 1}, {"t": "Lakeville St", "x": 1752, "y": 1451, "a": 32.6, "lvl": 2, "so": 1}, {"t": "Payran St", "x": 1845, "y": 1365, "a": 35.7, "lvl": 2, "so": 1}, {"t": "Casa Grande Rd", "x": 2447, "y": 1378, "a": -54.3, "lvl": 2, "so": 1}, {"t": "Frates Rd", "x": 2585, "y": 1474, "a": -52.7, "lvl": 2, "so": 1}, {"t": "Old Redwood Hwy", "x": 1011, "y": 397, "a": -80.2, "lvl": 2, "so": 1}, {"t": "Caulfield Ln", "x": 2157, "y": 1232, "a": -53.0, "lvl": 2, "so": 1}, {"t": "Corona Rd", "x": 1353, "y": 536, "a": -57.0, "lvl": 2, "so": 1}, {"t": "Rainier Ave", "x": 1757, "y": 876, "a": -48.7, "lvl": 2, "so": 1}, {"t": "Magnolia Ave", "x": 1362, "y": 1218, "a": 11.4, "lvl": 2, "so": 1}, {"t": "101", "x": 1275, "y": 757, "kind": "shield", "lvl": 1, "so": 1}, {"t": "101", "x": 1621, "y": 1006, "kind": "shield", "lvl": 0, "so": 1}, {"t": "101", "x": 1998, "y": 1366, "kind": "shield", "lvl": 0, "so": 1}, {"t": "101", "x": 896, "y": 415, "kind": "shield", "lvl": 1, "so": 1}, {"t": "Petaluma River", "x": 2690, "y": 2039, "a": 42, "kind": "water", "lvl": 0, "so": 1}, {"t": "Downtown", "x": 1534, "y": 1532, "kind": "place", "lvl": 1, "so": 1}, {"t": "Fairgrounds", "x": 1866, "y": 1307, "kind": "place", "lvl": 2, "so": 1}, {"t": "0", "x": 900, "y": 2257, "kind": "scale", "lvl": 0}, {"t": "1 mile", "x": 1281, "y": 2257, "kind": "scale", "lvl": 0}, {"t": "N", "x": 830, "y": 2285, "kind": "north", "lvl": 0}]''')

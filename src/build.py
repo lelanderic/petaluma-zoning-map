@@ -46,6 +46,7 @@ for key, val in {
     "__BASE__": uri("base.webp", "image/webp"),
     "__GRID__": uri("grid.png", "image/png"),
     "__GP__": uri("gp.png", "image/png"),
+    "__STARS__": js(json.loads((A / "landmarks.json").read_text())),
 }.items():
     assert key in html, key
     html = html.replace(key, val)

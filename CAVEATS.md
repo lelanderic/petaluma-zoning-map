@@ -5,43 +5,55 @@ Read this before relying on the map or sharing it.
 ## Status
 
 - **Unofficial.** This is not a City of Petaluma product. It is a reading aid built from public City documents.
-- **Draft zoning.** It shows the proposed citywide zoning map (Exhibit C) and ordinance amendments (Exhibit B), both dated November 9, 2026. Neither had been adopted when this was built, and either may change.
+- **Proposed zoning.** It shows the citywide zoning map presented for second reading (Exhibit C, December 7, 2026). The zoning had not been adopted when this was built and may still change.
 - **Not for property decisions.** For anything that matters about a specific property, confirm with the City of Petaluma Planning Division.
+
+## What changed since first reading
+
+Found by comparing the November 9 and December 7 versions of Exhibit C, and from the City's summary of changes (Exhibit E, revised December 7, 2026).
+
+- **Floodway label.** Floodway inside the Central Petaluma Specific Plan area is now mapped as P-FW. The first-reading map used a separate CS-FW label. The City's summary confirms this.
+- **About 10 acres near Old Redwood Highway.** Three parcels at the north end of the city, in the area the City's current zoning layer calls Redwood Business Park / Sequoia Terrace, changed from PCD to CI-BP. Their General Plan designation is Business Park. This change is visible on the maps but is not listed in the City's summary. The map's "Changed since first reading" overlay shows it.
+- **3100 Lakeville Highway.** The City's summary says this property stays in the Lakeville Business Park PCD after the owner withdrew a rezoning request. It appears as PCD on both versions of the map.
+- **Historic landmarks.** The overlay sheet now marks landmarks with stars.
+- **No other differences were found** between the two maps on parcels whose color is clearly visible in both. Parcels hidden under street-name labels on the new map could not be compared.
 
 ## How zones are determined
 
-- **Zones are read from the colors of the Exhibit C map image, not from parcel records.** The City had not published a GIS layer of the proposed zoning when this was built.
-- **Edges and small parcels can be wrong.** One map pixel is about 12 feet. Along zone boundaries and on very small parcels, the zone shown can be off by a few pixels.
-- **Interior accuracy check.** Away from zone edges, the zone read from the map agrees with the City's parcel-level General Plan 2050 land use layer on 99.5% of land, with no sizeable area of disagreement. This checks the color reading. It does not check the City's map.
-- **Streets are not zoned on this map.** Pointing at a street shows the nearest zone within about 70 feet.
+- **Zones are read from the colors of the City's map image.** The City had not published the proposed zoning as GIS data when this was built.
+- **Parcel by parcel.** Each parcel, using parcel shapes from the City's public GIS, takes the zone color that covers most of it on the map. This is more reliable than the first version of this map, which read every pixel separately.
+- **Parcels under labels.** About 1,100 parcels sit under street-name labels printed on the City's map, so their color cannot be seen. About 720 of them have the same zone on the first-reading map and on their visible neighbors. For the rest, the zone comes from the first-reading map (about 250), from neighbors only (about 110), or from neighbors where the two disagreed (about 35). A zone change at second reading on one of these parcels would not be detected.
+- **Parcels with more than one color.** About 850 parcels show more than one zone color. Inside those, and along streets and waterways, the zone is read pixel by pixel and can be off by a few map pixels. One pixel is about 14 feet.
+- **Check against the General Plan.** Where a zone implements a single General Plan designation, the zone read from the map matches the parcel's designation in the City's GIS for about 98.5% of parcels. The remaining 150 or so may be real differences between the two City datasets or reading errors. They have not been reviewed one by one.
+- **Streets are not zoned on this map.** Pointing at a street shows the nearest zone within about 60 feet.
 - **Planned districts.** PUD and PCD areas have their own adopted standards, which this map does not include.
 
 ## Zone descriptions and standards
 
-- **Paraphrased.** The one-line descriptions are short paraphrases of the purpose statements in Exhibit B §4.020 and SmartCode Section 2.
-- **Simplified.** Density, height, floor area ratio and lot size come from Exhibit B Tables 4.5 to 4.8. Table footnotes, exceptions, step-down details and bonus provisions are mostly left out. Allowed uses are not listed.
+- **Based on the first-reading text.** Descriptions and numbers come from Exhibit B (Amendments in Clean, November 9, 2026). The second-reading ordinance text was not reviewed. A few items were added from the City's summary of changes (Exhibit E): by-right homes on single lots, reduced setbacks, the flood overlay rules, and the Maker/Microbusiness permit rules.
+- **Paraphrased and simplified.** The one-line descriptions paraphrase the purpose statements. Table footnotes, exceptions, step-down details and bonus provisions are mostly left out. Allowed uses are not listed.
 - **Central Petaluma Specific Plan zones** (T4, T5, T6, D1 to D4, CS) are regulated by the SmartCode. The map points to the relevant SmartCode table or section and does not summarize those standards.
 - **"Formerly" zone names** come from Exhibit B Table 2-2. Where one former zone splits into several new ones, the map says "(part)".
 
 ## Overlays
 
-- **Traced from the image.** Flood plain, historic district, senior mobile home park, fairgrounds and T6-Open areas are traced from the overlay page of Exhibit C. Boundaries are approximate.
+- **Traced from the image.** Flood plain, historic district, senior mobile home park, fairgrounds and T6-Open areas are traced from the overlay sheet (Sheet 3). Boundaries are approximate.
 - **Flood plain.** The 100-year and 500-year areas are filled in from hatch patterns on the map, which blurs their edges. Use FEMA's maps for flood questions.
-- **Senior mobile home parks.** Four areas were traced. Exhibit B §5.060 refers to five parks. Two adjacent parks may have merged in the tracing, or one may be missing.
-- **Historic districts.** Very small districts or individual sites may not have been picked up.
+- **Senior mobile home parks.** Four areas were traced. The first-reading ordinance text (§5.060) refers to five parks. Two adjacent parks may have merged in the tracing, or one may be missing.
+- **Historic landmarks.** Seventeen stars were found on the overlay sheet. A few more may be hidden under labels or other symbols. The map does not name the landmarks.
+- **Historic districts.** Very small districts may not have been picked up.
 
 ## Data from the City's public GIS
 
 Downloaded November 10, 2026 from `maps.cityofpetaluma.net`. These layers can change after that date.
 
-- **General Plan land use** comes from the adopted General Plan 2050 parcel layer. It is laid under zone boundaries that still come from the map image, so at an edge the map can pair a zone with its neighbor's designation.
+- **Parcel shapes and General Plan land use** come from the adopted General Plan 2050 parcel layer.
 - **PUD and PCD names** come from the City's current zoning layer, which reflects the 2008 ordinance. They cover about 95% of the proposed PUD and PCD land. Names are missing on the rest and may be out of date where districts have changed.
-- **Street names and label positions** come from the City's street centerline layer, fitted to the map image. Label positions and the scale bar are approximate.
+- **Street labels.** The detailed view shows the labels printed on the City's map. The simple-groups view covers those and shows labels placed from the City's street centerline layer, so positions there are approximate. The scale bar is fitted to the map and is approximate.
 
 ## Things in the source documents worth knowing
 
-- **Floodway label.** The map legend labels floodway inside the Central Petaluma Specific Plan area as "CS-FW". Exhibit B says the SmartCode establishes no floodway zone and that this land is zoned P-FW (Table 2-1 note 6; SmartCode §2.30(D)). The map follows the legend's label and notes the discrepancy.
-- **Zones not on the map legend.** Exhibit B establishes R-RR (Rural Residential) and MU-TC (Town Center Mixed Use), which do not appear in the Exhibit C legend. This map therefore has no areas with those zones.
+- **Zones not on the map legend.** The ordinance establishes R-RR (Rural Residential) and MU-TC (Town Center Mixed Use), which do not appear in the Exhibit C legend. This map therefore has no areas with those zones.
 
 ## Choices made by this map
 
@@ -50,4 +62,4 @@ Downloaded November 10, 2026 from `maps.cityofpetaluma.net`. These layers can ch
 
 ## How it was made
 
-The map was built with Claude, an AI model, from the two exhibits and the City's public GIS layers. Zone facts were transcribed from Exhibit B and spot-checked, but they have not been reviewed by City staff or a planner.
+The map was built with Claude, an AI model, from the City's exhibits and public GIS layers. Zone facts were transcribed from the exhibits and spot-checked, but they have not been reviewed by City staff or a planner.
