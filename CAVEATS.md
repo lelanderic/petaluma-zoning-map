@@ -16,6 +16,7 @@ Found by comparing the November 9 and December 7 versions of Exhibit C, and from
 - **About 10 acres near Old Redwood Highway.** Three parcels at the north end of the city, in the area the City's current zoning layer calls Redwood Business Park / Sequoia Terrace, changed from PCD to CI-BP. Their General Plan designation is Business Park. This change is visible on the maps but is not listed in the City's summary. The map's "Changed since first reading" overlay shows it.
 - **3100 Lakeville Highway.** The City's summary says this property stays in the Lakeville Business Park PCD after the owner withdrew a rezoning request. It appears as PCD on both versions of the map.
 - **Historic landmarks.** The overlay sheet now marks landmarks with stars.
+- **Ordinance text.** Between the two versions of Exhibit B, four things changed in substance. Table 4.5 gained a note that front and rear setbacks in R-RLD, R-RDIV and R-RMD must total at least 20 feet. Chapter 29 added mini-storage to the uses prohibited in the Maker/Microbusiness zone. The inclusionary housing threshold in §3.040 rose from 11 units to 21. The glossary now says Farm Animal Keeping does not include seasonal or temporary grazing. The first two are reflected on the map; the last two concern things the map does not show.
 - **No other differences were found** between the two maps on parcels whose color is clearly visible in both. Parcels hidden under street-name labels on the new map could not be compared.
 
 ## How zones are determined
@@ -30,7 +31,7 @@ Found by comparing the November 9 and December 7 versions of Exhibit C, and from
 
 ## Zone descriptions and standards
 
-- **Based on the first-reading text.** Descriptions and numbers come from Exhibit B (Amendments in Clean, November 9, 2026). The second-reading ordinance text was not reviewed. A few items were added from the City's summary of changes (Exhibit E): by-right homes on single lots, reduced setbacks, the flood overlay rules, and the Maker/Microbusiness permit rules.
+- **Checked against the second-reading text.** Descriptions and numbers come from Exhibit B (Amendments in Clean). They were first transcribed from the November 9, 2026 version and then compared with the December 7, 2026 version. The zone table, the zone purposes, the standards tables for density, height, floor area and lot size, the overlay chapter, the flood chapter and SmartCode Section 2 are word-for-word the same in both, apart from the setback note below.
 - **Paraphrased and simplified.** The one-line descriptions paraphrase the purpose statements. Table footnotes, exceptions, step-down details and bonus provisions are mostly left out. Allowed uses are not listed.
 - **Central Petaluma Specific Plan zones** (T4, T5, T6, D1 to D4, CS) are regulated by the SmartCode. The map points to the relevant SmartCode table or section and does not summarize those standards.
 - **"Formerly" zone names** come from Exhibit B Table 2-2. Where one former zone splits into several new ones, the map says "(part)".
@@ -39,7 +40,7 @@ Found by comparing the November 9 and December 7 versions of Exhibit C, and from
 
 - **Traced from the image.** Flood plain, historic district, senior mobile home park, fairgrounds and T6-Open areas are traced from the overlay sheet (Sheet 3). Boundaries are approximate.
 - **Flood plain.** The 100-year and 500-year areas are filled in from hatch patterns on the map, which blurs their edges. Use FEMA's maps for flood questions.
-- **Senior mobile home parks.** Four areas were traced. The first-reading ordinance text (§5.060) refers to five parks. Two adjacent parks may have merged in the tracing, or one may be missing.
+- **Senior mobile home parks.** Four areas were traced. The ordinance (§5.060) lists five parks. Two adjacent parks may have merged in the tracing, or one may be missing.
 - **Historic landmarks.** Seventeen stars were found on the overlay sheet. A few more may be hidden under labels or other symbols. The map does not name the landmarks.
 - **Historic districts.** Very small districts may not have been picked up.
 

@@ -22,7 +22,7 @@ The City's map uses 36 colors. This version lets you:
 |---|---|
 | Zone boundaries, overlays | City of Petaluma, Exhibit C, City of Petaluma Zoning Map (December 7, 2026), Sheets 2, 2.A and 3 |
 | Changes since first reading | City of Petaluma, Exhibit E, Summary of Zoning Ordinance Changes (revised December 7, 2026), and a comparison with the November 9, 2026 version of Exhibit C |
-| Zone names, descriptions, standards | City of Petaluma, Attachment 1, Exhibit B, Amendments in Clean (November 9, 2026), with additions from Exhibit E |
+| Zone names, descriptions, standards | City of Petaluma, Exhibit B, Amendments in Clean (December 7, 2026), compared with the November 9, 2026 version |
 | Parcels, General Plan land use, street names, PUD/PCD names | City of Petaluma public GIS, `maps.cityofpetaluma.net`, downloaded November 10, 2026 |
 
 ## Versions

@@ -1,4 +1,5 @@
-# Zone facts transcribed from Exhibit B (Amendments in Clean, Nov 9 2026).
+# Zone facts transcribed from Exhibit B (Amendments in Clean), first read from the November 9, 2026 version
+# and checked against the December 7, 2026 second-reading version.
 GROUPS = [
     ("res", "Residential", "#E9B824"),
     ("mu", "Mixed use", "#8A5BB0"),
@@ -187,14 +188,14 @@ OVERLAYS = [
          d="Marked with a star on the City's overlay sheet."),
 ]
 
-# Additions from Exhibit E, Summary of Zoning Ordinance Changes (revised December 7, 2026).
+# Additions checked against Exhibit B, Amendments in Clean (December 7, 2026): §4.030(E), Table 4.5 note 22, Chapter 6, Chapter 29.
 _Z = {d["c"]: d for d in ZONES}
 for _c in ("R-VLR", "R-RLD", "R-RDIV"):
     _Z[_c]["std"].append(["By right", "Up to 4 homes on one lot of 3,000 sq ft or more, counting accessory units, without a subdivision (§4.030(E))"])
 for _c in ("R-RLD", "R-RDIV", "R-RMD"):
-    _Z[_c]["std"].append(["Setbacks", "Front and rear as little as 5 ft each, at least 20 ft combined"])
+    _Z[_c]["std"].append(["Setbacks", "Front and rear as little as 5 ft each, at least 20 ft combined (Table 4.5 note 22)"])
 _Z["P-FW"]["note"] = "Since first reading, floodway inside the Central Petaluma Specific Plan area is mapped as P-FW. The first-reading map labeled it CS-FW."
-_Z["CI-MKR"]["note"] = "Under Chapter 29, a business here generally needs only a zoning clearance. A minor use permit is needed for outdoor activity or storage, an occupant load of 150 to 299, noise, vibration or odors above the standards, regulated industrial wastewater, or new construction in sensitive habitat or the flood overlay. Residential uses are prohibited."
+_Z["CI-MKR"]["note"] = "Under Chapter 29, a business here generally needs only a zoning clearance. A minor use permit is needed for outdoor activity or storage, an occupant load of 150 to 299, noise, vibration or odors above the standards, regulated industrial wastewater, or new construction in sensitive habitat or the flood overlay. Residential uses and public mini-storage are among the prohibited uses."
 
 # Street labels: positions and angles computed from the City's public GIS street centerlines (pipeline/place_street_labels.py), shown in the simple-groups view; the detailed view uses the labels printed on the City's map.
 import json as _json
